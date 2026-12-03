@@ -34,7 +34,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: wait-for-postgresql
-          image: twentycrm/twenty:v2.66.2@sha256:5da2d4850bdeca70e1600b7bbab2dde698a278c61bfc9c923f55f05785c91a7f # {"$imagepolicy": "flux-system:twenty"}
+          image: twentycrm/twenty:v2.66.3@sha256:b711ea1c1e1b8eb0d4257c6b34201c1f528410f7915c80d380d5c78387f3fd4d # {"$imagepolicy": "flux-system:twenty"}
           imagePullPolicy: IfNotPresent
           command: ["/bin/sh", "-c", "until psql \"$PG_DATABASE_URL\" -c 'SELECT 1'; do sleep 5; done"]
           env:
@@ -60,7 +60,7 @@ spec:
               mountPath: /tmp
       containers:
         - name: server
-          image: twentycrm/twenty:v2.66.2@sha256:5da2d4850bdeca70e1600b7bbab2dde698a278c61bfc9c923f55f05785c91a7f # {"$imagepolicy": "flux-system:twenty"}
+          image: twentycrm/twenty:v2.66.3@sha256:b711ea1c1e1b8eb0d4257c6b34201c1f528410f7915c80d380d5c78387f3fd4d # {"$imagepolicy": "flux-system:twenty"}
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
