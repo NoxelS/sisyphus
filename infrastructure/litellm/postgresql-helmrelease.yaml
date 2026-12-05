@@ -22,7 +22,7 @@ spec:
       registry: registry-1.docker.io
       repository: bitnami/postgresql
       # This chart publishes `latest`; digest is the immutable source of truth.
-      tag: latest@sha256:889db6427034525f50071945ddf808fbb77f8a52c2c8d3a7a75d39a167373566
+      tag: latest@sha256:c5c2e2bddd4547517ad9c67eea9ac60066b259b56402ba40d162182ab552b442
       digest: sha256:889db6427034525f50071945ddf808fbb77f8a52c2c8d3a7a75d39a167373566
     auth:
       existingSecret: postgresql-credentials
