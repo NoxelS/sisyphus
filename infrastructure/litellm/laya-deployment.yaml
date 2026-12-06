@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: laya
-          image: ghcr.io/noxels/sisyphus-laya-english:build-31@sha256:950d45e8661e3581f94d19b4f6435a63d5d41015f253f7e783b1dff6144a6072 # {"$imagepolicy": "flux-system:laya"}
+          image: ghcr.io/noxels/sisyphus-laya-english:build-33@sha256:ddac1d9d7e5fade8f828dc0700e4cb5f669e7eccaf39edef7ba0231c7ec4a97c # {"$imagepolicy": "flux-system:laya"}
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
