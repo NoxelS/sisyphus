@@ -7,5 +7,5 @@ spec:
   interval: 1h
   url: oci://registry-1.docker.io/bitnamicharts/redis
   ref:
-    tag: 28.3.19
-    digest: sha256:6c5845927d40e5efd08db0f6eb289da0acd209f3c6100b92f5edf3ee587009ae
+    tag: 28.3.20
+    digest: sha256:a77e79bf56f09796f5b9fc8ec19e731e67440be0888ce5c1a26352dc36e8677a
