@@ -182,14 +182,15 @@ Solheim-backed `qwen3.8-27b` chat model, and the OpenRouter-backed
 OpenAI-compatible chat requests to Solheim over HTTPS and reads
 `SOLHEIM_API_KEY` from the `litellm-runtime` Secret. Its LiteLLM metadata
 advertises a 262,144-token context window and permits up to twelve concurrent
-upstream requests. LiteLLM stores model records and records estimated request
-spend using Alibaba Cloud Model Studio's international Qwen3.8-27B on-demand
-benchmark: $0.50 per million input tokens and $3.00 per million output tokens.
-This is a comparable metered rate, not a Solheim invoice: Solheim's Coder+
-service is a flat €30/month plan with unlimited fair-use tokens. LiteLLM stores
-these records in PostgreSQL and includes prompt and response content in new
-spend-log records so requests can be traced in the administrator UI. Treat
-these records and database backups as sensitive data.
+upstream requests. Solheim's Coder+ service is a flat plan with
+unlimited fair-use tokens, so the model is configured with zero input and
+output cost per token and LiteLLM records estimated request spend of $0. Those
+spend-log records are therefore useful for request accounting, not for
+provider-billing reconciliation; a real per-token rate would need to be added
+if the endpoint ever becomes metered. LiteLLM stores these records in
+PostgreSQL and includes prompt and response content in new spend-log records so
+requests can be traced in the administrator UI. Treat these records and
+database backups as sensitive data.
 
 The OpenRouter model reads `OPENROUTER_API_KEY` from the same Secret and bills
 the per-request cost OpenRouter returns.
