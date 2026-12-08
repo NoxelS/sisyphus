@@ -1,0 +1,77 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "port": 18789,
+    "auth": {
+      "mode": "token"
+    },
+    "controlUi": {
+      "enabled": true,
+      "allowedOrigins": [
+        "http://127.0.0.1:18789"
+      ]
+    }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "/home/node/.openclaw/workspace",
+      "model": {
+        "primary": "litellm/qwen3.8-27b"
+      }
+    }
+  },
+  "models": {
+    "providers": {
+      "litellm": {
+        "baseUrl": "http://litellm.litellm.svc.cluster.local:4000/v1",
+        "apiKey": "${LITELLM_API_KEY}",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "qwen3.8-27b",
+            "name": "Qwen 3.8 27B",
+            "input": [
+              "text"
+            ],
+            "contextWindow": 32768,
+            "maxTokens": 512
+          }
+        ]
+      }
+    }
+  },
+  "channels": {
+    "a2a": {
+      "enabled": true,
+      "exposeAgents": [
+        "main"
+      ],
+      "advertisedUrl": "http://openclaw-pilot.cloud-colony.svc.cluster.local:18789",
+      "peers": {
+        "litellm": {
+          "token": "${OPENCLAW_A2A_PEER_TOKEN}"
+        }
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "a2a": {
+        "enabled": true
+      }
+    },
+    "slots": {
+      "memory": "none"
+    }
+  },
+  "tools": {
+    "profile": "minimal",
+    "deny": [
+      "*"
+    ]
+  },
+  "cron": {
+    "enabled": false
+  }
+}
