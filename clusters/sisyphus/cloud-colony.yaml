@@ -23,3 +23,11 @@ spec:
       kind: Deployment
       name: hello-world
       namespace: cloud-colony
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: colonist-alpha
+      namespace: cloud-colony
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: colonist-beta
+      namespace: cloud-colony

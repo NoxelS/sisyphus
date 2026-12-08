@@ -7,3 +7,5 @@ resources:
   - hello-world-deployment.yaml
   - hello-world-service.yaml
   - network-policy.yaml
+  - colonist-alpha
+  - colonist-beta

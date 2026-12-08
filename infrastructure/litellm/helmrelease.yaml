@@ -89,6 +89,90 @@ spec:
                 description: Send a text message to receive a greeting.
                 tags: [greeting]
                 examples: [Hello]
+        - agent_name: alpha
+          agent_card_params:
+            name: Alpha
+            description: Alpha colonist. Answers text prompts locally and delegates to beta through the gateway.
+            url: http://colonist-alpha.cloud-colony.svc.cluster.local:8080/
+            protocolVersion: "1.0"
+            version: "0.0.0"
+            capabilities:
+              streaming: false
+              pushNotifications: false
+              extendedAgentCard: false
+              extensions:
+                - uri: cloud-colony/a2a-delegate/v1
+                  description: Set params.metadata.delegate to an allowlisted peer name to forward the message to that colonist through the LiteLLM gateway.
+                  required: false
+            securitySchemes: {}
+            securityRequirements: []
+            defaultInputModes: [text/plain]
+            defaultOutputModes: [text/plain]
+            signatures: []
+            skills:
+              - id: alpha
+                name: Alpha
+                description: Alpha colonist. Answers text prompts locally and delegates to beta through the gateway.
+                tags: []
+                examples: []
+                inputModes: [text/plain]
+                outputModes: [text/plain]
+                securityRequirements: []
+              - id: delegate-beta
+                name: Delegate to beta
+                description: Beta colonist. Answers text prompts locally and delegates to alpha through the gateway.
+                tags: [delegation]
+                examples: []
+                inputModes: [text/plain]
+                outputModes: [text/plain]
+                securityRequirements: []
+            supportedInterfaces:
+              - url: http://colonist-alpha.cloud-colony.svc.cluster.local:8080/
+                protocolBinding: JSONRPC
+                protocolVersion: "1.0"
+                tenant: ""
+        - agent_name: beta
+          agent_card_params:
+            name: Beta
+            description: Beta colonist. Answers text prompts locally and delegates to alpha through the gateway.
+            url: http://colonist-beta.cloud-colony.svc.cluster.local:8080/
+            protocolVersion: "1.0"
+            version: "0.0.0"
+            capabilities:
+              streaming: false
+              pushNotifications: false
+              extendedAgentCard: false
+              extensions:
+                - uri: cloud-colony/a2a-delegate/v1
+                  description: Set params.metadata.delegate to an allowlisted peer name to forward the message to that colonist through the LiteLLM gateway.
+                  required: false
+            securitySchemes: {}
+            securityRequirements: []
+            defaultInputModes: [text/plain]
+            defaultOutputModes: [text/plain]
+            signatures: []
+            skills:
+              - id: beta
+                name: Beta
+                description: Beta colonist. Answers text prompts locally and delegates to alpha through the gateway.
+                tags: []
+                examples: []
+                inputModes: [text/plain]
+                outputModes: [text/plain]
+                securityRequirements: []
+              - id: delegate-alpha
+                name: Delegate to alpha
+                description: Alpha colonist. Answers text prompts locally and delegates to beta through the gateway.
+                tags: [delegation]
+                examples: []
+                inputModes: [text/plain]
+                outputModes: [text/plain]
+                securityRequirements: []
+            supportedInterfaces:
+              - url: http://colonist-beta.cloud-colony.svc.cluster.local:8080/
+                protocolBinding: JSONRPC
+                protocolVersion: "1.0"
+                tenant: ""
       model_list:
         - model_name: qwen4-35b-a3b
           litellm_params:

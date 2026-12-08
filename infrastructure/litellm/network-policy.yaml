@@ -51,6 +51,24 @@ spec:
               protocol: TCP
     - fromEndpoints:
         - matchLabels:
+            k8s:io.kubernetes.pod.namespace: cloud-colony
+            k8s:app.kubernetes.io/name: colonist
+            k8s:app.kubernetes.io/instance: alpha
+      toPorts:
+        - ports:
+            - port: "4000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: cloud-colony
+            k8s:app.kubernetes.io/name: colonist
+            k8s:app.kubernetes.io/instance: beta
+      toPorts:
+        - ports:
+            - port: "4000"
+              protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
             k8s:io.kubernetes.pod.namespace: lens
             k8s:app.kubernetes.io/instance: lens
             k8s:app.kubernetes.io/component: lens
@@ -95,6 +113,24 @@ spec:
             k8s:io.kubernetes.pod.namespace: cloud-colony
             k8s:app.kubernetes.io/name: hello-world
             k8s:app.kubernetes.io/instance: hello-world
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: cloud-colony
+            k8s:app.kubernetes.io/name: colonist
+            k8s:app.kubernetes.io/instance: alpha
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: cloud-colony
+            k8s:app.kubernetes.io/name: colonist
+            k8s:app.kubernetes.io/instance: beta
       toPorts:
         - ports:
             - port: "8080"
