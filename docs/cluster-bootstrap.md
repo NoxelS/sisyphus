@@ -176,8 +176,9 @@ hostname.
 ## LiteLLM proxy
 
 The `litellm` Flux Kustomization waits for storage and Cilium. It installs one
-LiteLLM proxy worker, a standalone PostgreSQL database, standalone Redis,
-Headroom, and the Solheim-backed `qwen3.8-27b` chat model. The model routes
+LiteLLM proxy worker, a standalone PostgreSQL database, standalone Redis, the
+Solheim-backed `qwen3.8-27b` chat model, and the OpenRouter-backed
+`deepseek/deepseek-v4.1-flash-1017` model. The Qwen model routes
 OpenAI-compatible chat requests to Solheim over HTTPS and reads
 `SOLHEIM_API_KEY` from the `litellm-runtime` Secret. Its LiteLLM metadata
 advertises a 262,144-token context window and permits up to twelve concurrent
@@ -189,6 +190,9 @@ service is a flat €30/month plan with unlimited fair-use tokens. LiteLLM store
 these records in PostgreSQL and includes prompt and response content in new
 spend-log records so requests can be traced in the administrator UI. Treat
 these records and database backups as sensitive data.
+
+The OpenRouter model reads `OPENROUTER_API_KEY` from the same Secret and bills
+the per-request cost OpenRouter returns.
 
 PostgreSQL persists LiteLLM users, keys, budgets, and spend records on a 5 GiB
 `local-path` volume. Redis is password-protected but intentionally ephemeral:
@@ -446,7 +450,7 @@ To rotate the key, replace the Actions secret before revoking the old App key;
 removing the installation or secret stops unattended PR management.
 
 Renovate auto-merges minor, patch, pin, and digest updates for stateless
-application images (cloudflared, Headroom, SearXNG, and Lightpanda) and the Kite
+application images (cloudflared, SearXNG, and Lightpanda) and the Kite
 chart. It groups LiteLLM chart and application image updates into one PR; the
 validation workflow rejects mismatched release versions. Renovate's short-lived
 branches may squash-merge after `static-checks`. Major upgrades, Talos,
