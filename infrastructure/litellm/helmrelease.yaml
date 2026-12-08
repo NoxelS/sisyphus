@@ -143,10 +143,32 @@ spec:
             output_cost_per_token: 0
           model_info:
             mode: chat
+        - model_name: openrouter/deepseek/deepseek-v4.1-flash-1017
+          litellm_params:
+            model: openrouter/deepseek/deepseek-v4.1-flash-1017
+            api_key: os.environ/OPENROUTER_API_KEY
+            max_parallel_requests: 5
+            # No input/output cost keys: LiteLLM requests usage.include from
+            # OpenRouter and bills the actual per-request cost it returns,
+            # so provider pricing changes never need a config update here.
+          model_info:
+            mode: chat
+            # Context and completion limits from the OpenRouter models API
+            # (2026-12-08): 1048576 context, 384000 max completion tokens.
+            max_input_tokens: 664576
+            max_output_tokens: 384000
+            # Health checks send real test completions, which would bill on
+            # OpenRouter and pollute spend logs. Opt this deployment out of
+            # the background health loop (and of on-demand GET /health via
+            # health_check_skip_disabled_background_models below).
+            disable_background_health_check: true
       general_settings:
         tracing:
           store:
             type: lens
+        # Skip deployments that set model_info.disable_background_health_check
+        # on on-demand GET /health as well as the background health loop.
+        health_check_skip_disabled_background_models: true
         pass_through_endpoints:
           - path: /laya-native/v1/systemone
             target: http://laya.litellm.svc.cluster.local:8000/v1/systemone

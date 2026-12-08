@@ -148,11 +148,13 @@ spec:
         - ports:
             - port: "587"
               protocol: TCP
-    # LiteLLM retrieves its documentation RSS and model-pricing JSON at runtime.
+    # LiteLLM retrieves its documentation RSS and model-pricing JSON at
+    # runtime, and proxies OpenRouter model traffic.
     - toFQDNs:
         - matchName: api.solheim.ai
         - matchName: docs.litellm.ai
         - matchName: raw.githubusercontent.com
+        - matchName: openrouter.ai
       toPorts:
         - ports:
             - port: "443"
