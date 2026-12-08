@@ -7,4 +7,3 @@ resources:
   - hello-world-deployment.yaml
   - hello-world-service.yaml
   - network-policy.yaml
-  - openclaw-pilot
