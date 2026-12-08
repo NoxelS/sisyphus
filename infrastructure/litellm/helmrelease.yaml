@@ -55,6 +55,7 @@ spec:
     environmentSecrets:
       - litellm-runtime
       - redis-credentials
+      - openclaw-pilot-peer
       - laya-runtime
     service:
       type: ClusterIP
@@ -90,6 +91,24 @@ spec:
                 description: Send a text message to receive a greeting.
                 tags: [greeting]
                 examples: [Hello]
+        - agent_name: openclaw-pilot
+          agent_card_params:
+            name: OpenClaw Pilot
+            description: OpenClaw text assistant on Sisyphus.
+            url: http://openclaw-pilot.cloud-colony.svc.cluster.local:18789/a2a/v1
+            protocolVersion: "1.0"
+            version: "1.0.0"
+            capabilities:
+              streaming: false
+            defaultInputModes: [text/plain]
+            defaultOutputModes: [text/plain]
+            skills:
+              - id: main
+                name: OpenClaw Pilot
+                description: Answer a text request.
+                tags: [assistant]
+          litellm_params:
+            api_key: os.environ/OPENCLAW_A2A_PEER_TOKEN
       model_list:
         - model_name: qwen3.8-27b
           litellm_params:
