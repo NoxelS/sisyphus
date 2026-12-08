@@ -35,7 +35,8 @@
               "text"
             ],
             "contextWindow": 32768,
-            "maxTokens": 512
+            "maxTokens": 2048,
+            "reasoning": true
           }
         ]
       }
@@ -69,7 +70,9 @@
     "profile": "minimal",
     "deny": [
       "*"
-    ]
+    ],
+    "toolSearch": false,
+    "codeMode": false
   },
   "cron": {
     "enabled": false
