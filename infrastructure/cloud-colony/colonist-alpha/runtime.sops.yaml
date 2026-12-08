@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: colonist-alpha-runtime
+    namespace: cloud-colony
+type: Opaque
+stringData:
+    LITELLM_API_KEY: ENC[AES256_GCM,data:ySCvmNc8VBEdwTFP4mzTS1oVI5Y7wh/oag==,iv:S1PqEMorRcsZK9Xf2vHvagPXyQOIxg3jHx3z7Lz6MCY=,tag:A2hnKwEfhII+e5XH4WF0WQ==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA2V1BtMDJuRHBhMVJnR1lL
+            bFdyS2wxWllJL3M0V29CZ2ZVOGh2OG84aFhRCkFpVWdPRDRNVHAvU1JEd1FqM205
+            czl6SzVFQnQ5aVRUT1g4aURDc1p5V3MKLS0tIFAyamNLQ0RNMFFMcTBPWktJV204
+            eW9GcHRIMDdkd1VNY29kdDJEOEVpWEkKRo4zAB4H7CmeVx4pZn9RCOHBuSRCYvWx
+            uMXKdabNAm+CDk3mk9oAtngA6IkbVqWXG7xzbiuq4eD8wz3JFvBqCw==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age18rzcjdhhf4kdfnkjnj7uwmtt36lu5r3kzvdfpdeu78kau73ekqgsfh222y
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAvNkhIS0FjbFl0VEpYMEJ0
+            aHBwcWxPZk1XSGJaV3NzMmVTamFDdHcvdmdrCm1leEQxaGVsWlVqL0FBcDRiR3RJ
+            L1ZBbDJKdVB5T1l2NzI4VmVLRGplblUKLS0tIDhaRVNEVmZhU1FTUlNFK3JGMTlQ
+            ZW5sbk9oWGliM21OdjdITmFnNzNIZTQKcJpT3DRtW86x+zPUvnzDHyx1Dt+SK+8x
+            VA4otnEHqj9xz3EXwONijS50LnBLiVX3BHk+BfMJ/SCE/UxEalO2lg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1z9y7aurkjwxu75dckqnt27f0kds4tecf9m9ctpptg43e9un7vp6qpf8ext
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-08T20:46:39Z"
+    mac: ENC[AES256_GCM,data:wFGlGB0iAwsIaJZ1yrLIdTk2F7b5kwWbHew8dtVrHRI0KqZtZu3oJxLs9qoBqg1kLwkMyBfdtI00b7gJFJtUBqrmEVSNPxDE9AVi6qi2dp+BRWo9gpl1BRt8Yi9o5ZaBNbMMt/NGujmSs7DfvXQbLGCkIUP7R5oSfmK//615Rao=,iv:73gki9AAfRCqDguifN370pPWTuQNr+wnouLaw35n9Xs=,tag:4l+uDpUilfKc4r5/YGwKhw==,type:str]
+    version: 3.13.3

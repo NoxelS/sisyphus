@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: colonist-alpha
+  namespace: cloud-colony
+  labels:
+    app.kubernetes.io/name: colonist
+    app.kubernetes.io/instance: alpha
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: colonist
+    app.kubernetes.io/instance: alpha
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
