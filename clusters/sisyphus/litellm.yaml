@@ -20,14 +20,6 @@ spec:
       kind: HelmRelease
       name: litellm
       namespace: litellm
-    - apiVersion: apps/v1
-      kind: Deployment
-      name: laya
-      namespace: litellm
-    - apiVersion: apps/v1
-      kind: Deployment
-      name: headroom
-      namespace: litellm
   timeout: 25m
   dependsOn:
     - name: storage
