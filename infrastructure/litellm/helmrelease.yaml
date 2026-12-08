@@ -97,6 +97,10 @@ spec:
             description: OpenClaw text assistant on Sisyphus.
             url: http://openclaw-pilot.cloud-colony.svc.cluster.local:18789/a2a/v1
             protocolVersion: "1.0"
+            supportedInterfaces:
+              - url: http://openclaw-pilot.cloud-colony.svc.cluster.local:18789/a2a/v1
+                protocolBinding: JSONRPC
+                protocolVersion: "1.0"
             version: "1.0.0"
             capabilities:
               streaming: false
@@ -109,6 +113,8 @@ spec:
                 tags: [assistant]
           litellm_params:
             api_key: os.environ/OPENCLAW_A2A_PEER_TOKEN
+            # Discovery is at the OpenClaw origin. RPC calls use /a2a/v1.
+            agent_card_path: ../../.well-known/agent-card.json
       model_list:
         - model_name: qwen3.8-27b
           litellm_params:
