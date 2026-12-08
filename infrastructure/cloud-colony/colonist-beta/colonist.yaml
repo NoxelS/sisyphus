@@ -1,0 +1,15 @@
+apiVersion: cloud-colony/v1
+kind: Colonist
+metadata:
+  id: beta
+  description: Beta colonist. Answers text prompts locally and delegates to alpha through the gateway.
+model:
+  provider: litellm
+  id: qwen4-35b-a3b
+  name: Qwen 4 35B A3B
+server:
+  port: 8080
+  baseUrl: http://colonist-beta.cloud-colony.svc.cluster.local:8080/
+capabilities:
+  peers:
+    allow: [alpha]
