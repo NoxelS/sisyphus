@@ -4,7 +4,7 @@ metadata:
   name: runtime-config
   namespace: malg
 data:
-  MALG_LLM__MODEL: qwen3.8-27b
+  MALG_LLM__MODEL: qwen4-35b-a3b
   MALG_LLM__API_BASE: http://litellm.litellm.svc.cluster.local:4000/v1
   MALG_LLM__CONTEXT_WINDOW: "262144"
   MALG_LLM__MAX_TOKENS: "32768"

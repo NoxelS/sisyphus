@@ -177,13 +177,16 @@ hostname.
 
 The `litellm` Flux Kustomization waits for storage and Cilium. It installs one
 LiteLLM proxy worker, a standalone PostgreSQL database, standalone Redis, the
-Solheim-backed `qwen3.8-27b` chat model, and the OpenRouter-backed
+Solheim-backed `qwen4-35b-a3b` chat model, and the OpenRouter-backed
 `deepseek/deepseek-v4.1-flash-1017` model. The Qwen model routes
 OpenAI-compatible chat requests to Solheim over HTTPS and reads
 `SOLHEIM_API_KEY` from the `litellm-runtime` Secret. Its LiteLLM metadata
 advertises a 262,144-token context window and permits up to twelve concurrent
-upstream requests. Solheim's Coder+ service is a flat plan with
-unlimited fair-use tokens, so the model is configured with zero input and
+upstream requests. Solheim upgraded the previous `qwen3.8-27b` model to
+`qwen4-35b-a3b` at no cost. LiteLLM keeps the old model name as a compatibility
+entry and falls back to `qwen4-35b-a3b` when Solheim rejects it, so existing
+clients keep working while they migrate. Solheim's Coder+ service is a flat plan
+with unlimited fair-use tokens, so the model is configured with zero input and
 output cost per token and LiteLLM records estimated request spend of $0. Those
 spend-log records are therefore useful for request accounting, not for
 provider-billing reconciliation; a real per-token rate would need to be added
@@ -208,7 +211,7 @@ The SOPS-encrypted `litellm-runtime` Secret contains a generated master key,
 stable salt, generated administrator password, and an SMTP password
 placeholder. It also supplies provider credentials referenced by the
 Git-owned model configuration. Before enabling the Solheim-backed
-`qwen3.8-27b` model or sending invitations, edit it from a trusted
+`qwen4-35b-a3b` model or sending invitations, edit it from a trusted
 workstation:
 
 ```sh
