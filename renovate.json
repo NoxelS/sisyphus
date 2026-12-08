@@ -72,7 +72,6 @@
     {
       "matchFileNames": [
         "infrastructure/cloudflare-tunnel/deployment.yaml",
-        "infrastructure/litellm/headroom-deployment.yaml",
         "infrastructure/malg/searxng-deployment.yaml",
         "infrastructure/malg/lightpanda-deployment.yaml",
         "infrastructure/kite/helmrelease.yaml"
