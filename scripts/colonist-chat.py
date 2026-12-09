@@ -25,7 +25,9 @@ def send_message(url, key, prompt, context_id):
         url,
         data=json.dumps(body).encode(),
         headers={
+            "Accept": "application/json",
             "Content-Type": "application/json",
+            "User-Agent": "Sisyphus-Colonist-Chat/1.0",
             "A2A-Version": "1.0",
         },
     )
