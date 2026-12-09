@@ -13,6 +13,7 @@ spec:
     gatewayConfig:
       openshell.gateway:
         enable_gateway_service_routing: true
+        enable_gateway_service_auth: true
     server:
       telemetryEnabled: false
       enableLoopbackServiceHttp: false
