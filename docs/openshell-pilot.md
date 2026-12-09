@@ -32,14 +32,26 @@ openshell -g sisyphus term
 
 For a browser view, start the verified WebUI v0.4.0 against the same CLI registry with `openshell-webui --read-only --addr 127.0.0.1:18787`. Open <http://127.0.0.1:18787> and select Sisyphus. The read-only WebUI sandbox listing was verified against the live gateway.
 
-## Recorded checks
+## Talos runtime setting
 
-On December 9, 2026 both Alice and Bob reached the workload-start phase. Both exited during OpenShell's same-UID task-memory probe. `process_vm_readv` returned `EPERM` and `/proc/<tid>/mem` returned `EACCES`. Talos reported `kernel.yama.ptrace_scope=2` on the single node. Both Kubernetes Sandbox resources reported `PodFailed` while the OpenShell API still reported provisioning. The rollout withdrew the two pilot routes and left the gateway private.
+On Sisyphus, OpenShell 0.1.12 requires `kernel.yama.ptrace_scope=1` for its unprivileged parent-to-child task-memory access. The initial pilot at scope 2 failed the startup probe for both workloads. The operator approved keeping scope 1 on this node. Keep the following setting when regenerating the Talos machine configuration.
 
-LiteLLM returned HTTP 401 for a deliberately invalid dummy key and HTTP 200 on `GET /v1/models` with each agent's scoped key. The real credentials were registered with OpenShell as provider credentials. Neither sandbox reached the point where it could demonstrate placeholder substitution.
+```yaml
+machine:
+  sysctls:
+    kernel.yama.ptrace_scope: "1"
+```
 
-Once the runtime passes its startup probe, use a unique LiteLLM profile ID per colonist. The merged Cloud Colony command lints the profile before updating it and the gateway rejects linting an ID that already exists. Supply the actual scoped key to the provider in the operator environment. The workload should receive the OpenShell-generated placeholder as `LITELLM_API_KEY`.
+Check the effective value with `talosctl read /proc/sys/kernel/yama/ptrace_scope` using the Sisyphus admin context. Raising the value back to 2 can block OpenShell mediation even for an already-running workload. Stop both sandboxes before restoring scope 2 and verify the host value.
 
-Verify both agents can authenticate with that placeholder in the sandbox, then confirm LiteLLM directly rejects the placeholder. Print only HTTP status and whether the in-sandbox value differs from the original key. Exercise each tool with a small file under `/sandbox`, use different values at the same path for Alice and Bob, and confirm writes to `/app` fail. Apply the Bob probe rule as a temporary overlay on the base policy, compare the same `GET /pilot-probe` request from both agents, then remove the rule and verify denial for both. Restore LiteLLM routes after the boundary checks pass and verify reciprocal A2A delegation.
+## Live checks
+
+On December 9, 2026 both sandboxes reached Ready at scope 1 and returned `43` to an authenticated A2A request asking for 19 plus 24. Use `A2A-Version: 1.0` for direct calls. The gateway also validates the Origin header for an authenticated application POST, which the LiteLLM relay sets from the sandbox hostname.
+
+Both sandboxes authenticated to LiteLLM with the OpenShell-injected placeholder. Sending the same placeholder directly to LiteLLM returned HTTP 401, and an arbitrary dummy key failed in the sandbox. Each colonist read a unique marker, wrote and edited a file, and generated a verified checksum with Bash. Both could write in `/sandbox` and `/tmp` and received a permission error under `/app`. The two sandboxes retained different values at the same workspace path.
+
+The same egress probe was denied for both by default. With the temporary Bob overlay, Bob got HTTP 200 and Alice was denied. Removing the overlay restored denial for both. OpenShell emitted allow and deny audit events for those decisions.
+
+Use a unique LiteLLM profile ID per colonist. The merged Cloud Colony command lints the profile before updating it and the gateway rejects linting an ID that already exists. Supply the actual scoped key to the provider in the operator environment. The workload receives the OpenShell-generated placeholder as `LITELLM_API_KEY`.
 
 [NVIDIA OpenShell runtime requirements](https://docs.nvidia.com/openshell/v0.1.12/about/support-matrix)
