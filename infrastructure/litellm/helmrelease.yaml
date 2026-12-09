@@ -173,48 +173,6 @@ spec:
                 protocolBinding: JSONRPC
                 protocolVersion: "1.0"
                 tenant: ""
-        - agent_name: alice
-          agent_card_params:
-            name: Alice
-            description: Alice is a Cloud Colony pilot colonist in an OpenShell sandbox.
-            url: http://colonist-relay.openshell.svc.cluster.local:8080/
-            protocolVersion: "1.0"
-            version: "0.0.0"
-            capabilities:
-              streaming: false
-            defaultInputModes: [text/plain]
-            defaultOutputModes: [text/plain]
-            skills:
-              - id: alice
-                name: Alice
-                description: Use the sandboxed colonist for text and local file tasks.
-                tags: [sandbox]
-            supportedInterfaces:
-              - url: http://colonist-relay.openshell.svc.cluster.local:8080/
-                protocolBinding: JSONRPC
-                protocolVersion: "1.0"
-                tenant: ""
-        - agent_name: bob
-          agent_card_params:
-            name: Bob
-            description: Bob is a Cloud Colony pilot colonist in an OpenShell sandbox.
-            url: http://colonist-relay.openshell.svc.cluster.local:8082/
-            protocolVersion: "1.0"
-            version: "0.0.0"
-            capabilities:
-              streaming: false
-            defaultInputModes: [text/plain]
-            defaultOutputModes: [text/plain]
-            skills:
-              - id: bob
-                name: Bob
-                description: Use the sandboxed colonist for text and local file tasks.
-                tags: [sandbox]
-            supportedInterfaces:
-              - url: http://colonist-relay.openshell.svc.cluster.local:8082/
-                protocolBinding: JSONRPC
-                protocolVersion: "1.0"
-                tenant: ""
       model_list:
         - model_name: qwen4-35b-a3b
           litellm_params:
