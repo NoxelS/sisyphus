@@ -32,6 +32,17 @@ openshell -g sisyphus term
 
 For a browser view, start the verified WebUI v0.4.0 against the same CLI registry with `openshell-webui --read-only --addr 127.0.0.1:18787`. Open <http://127.0.0.1:18787> and select Sisyphus. The read-only WebUI sandbox listing was verified against the live gateway.
 
+## Chat from a terminal
+
+Use a LiteLLM key with access to the pilot agents. The client reads `LITELLM_API_KEY` or prompts for the key without echoing it.
+
+```sh
+python3 scripts/colonist-chat.py alice
+python3 scripts/colonist-chat.py bob "What is 19 plus 24?"
+```
+
+Press Ctrl-D or type `/quit` to leave interactive mode.
+
 ## Talos runtime setting
 
 On Sisyphus, OpenShell 0.1.12 requires `kernel.yama.ptrace_scope=1` for its unprivileged parent-to-child task-memory access. The initial pilot at scope 2 failed the startup probe for both workloads. The operator approved keeping scope 1 on this node. Keep the following setting when regenerating the Talos machine configuration.
