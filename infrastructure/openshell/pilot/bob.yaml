@@ -1,0 +1,16 @@
+apiVersion: cloud-colony/v1
+kind: Colonist
+metadata:
+  id: bob
+  description: Bob is a Cloud Colony pilot colonist in an OpenShell sandbox.
+model:
+  provider: litellm
+  id: qwen4-35b-a3b
+  name: Qwen 4 35B A3B
+server:
+  port: 8080
+capabilities:
+  peers:
+    allow: [alice]
+  tools:
+    allow: [read, write, edit, bash]

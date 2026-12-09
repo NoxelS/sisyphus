@@ -1,0 +1,13 @@
+pilot:
+  name: bob-pilot-probe
+  endpoints:
+    - host: colonist-relay.openshell.svc.cluster.local
+      port: 8083
+      protocol: rest
+      enforcement: enforce
+      rules:
+        - allow:
+            method: GET
+            path: /pilot-probe
+  binaries:
+    - path: /usr/local/bin/node
