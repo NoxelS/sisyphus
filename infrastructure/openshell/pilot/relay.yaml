@@ -1,0 +1,132 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: colonist-relay
+spec:
+  replicas: 1
+  selector:
+    matchLabels: &relayLabels
+      app.kubernetes.io/name: colonist-relay
+  template:
+    metadata:
+      labels: *relayLabels
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: nginx
+          image: nginxinc/nginx-unprivileged:1.28-alpine@sha256:7377697a821c131a924a7105fafbe7414db4e9fcc77a6f08f776f33f141ec3f8
+          command: [nginx, -g, "daemon off;", -c, /etc/pilot/nginx.conf]
+          ports:
+            - name: alice
+              containerPort: 8080
+            - name: bob
+              containerPort: 8082
+            - name: probe
+              containerPort: 8083
+          readinessProbe:
+            tcpSocket:
+              port: alice
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: config
+              mountPath: /etc/pilot
+              readOnly: true
+            - name: tls
+              mountPath: /var/run/gateway-tls
+              readOnly: true
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: config
+          configMap:
+            name: colonist-relay
+        - name: tls
+          secret:
+            secretName: openshell-client-tls
+            defaultMode: 0440
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: colonist-relay
+spec:
+  selector:
+    app.kubernetes.io/name: colonist-relay
+  ports:
+    - name: alice
+      port: 8080
+      targetPort: alice
+    - name: bob
+      port: 8082
+      targetPort: bob
+    - name: probe
+      port: 8083
+      targetPort: probe
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: colonist-relay
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: colonist-relay
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: litellm
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: litellm
+              app.kubernetes.io/instance: litellm
+      ports:
+        - port: 8080
+        - port: 8082
+    - from:
+        - podSelector:
+            matchLabels:
+              openshell.ai/component: supervisor
+      ports:
+        - port: 8083
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: openshell
+              app.kubernetes.io/instance: openshell
+      ports:
+        - port: 8080
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              k8s-app: kube-dns
+      ports:
+        - port: 53
+          protocol: UDP
+        - port: 53
+          protocol: TCP

@@ -76,7 +76,25 @@ spec:
         - ports:
             - port: "4000"
               protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: openshell
+            k8s:openshell.ai/component: supervisor
+      toPorts:
+        - ports:
+            - port: "4000"
+              protocol: TCP
   egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: openshell
+            k8s:app.kubernetes.io/name: colonist-relay
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+            - port: "8082"
+              protocol: TCP
     - toEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: kube-system
