@@ -1,0 +1,28 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: openshell
+  namespace: openshell
+spec:
+  interval: 15m
+  timeout: 5m
+  chartRef:
+    kind: OCIRepository
+    name: openshell
+  values:
+    gatewayConfig:
+      openshell.gateway:
+        enable_gateway_service_routing: true
+        enable_gateway_service_auth: true
+    server:
+      telemetryEnabled: false
+      enableLoopbackServiceHttp: false
+      dataStorageClass: local-path
+      workspaceStorageClass: local-path
+      workspaceDefaultStorageSize: 1Gi
+      credentialStorage:
+        existingSecret: openshell-credential-encryption
+    resources:
+      requests:
+        cpu: 250m
+        memory: 256Mi

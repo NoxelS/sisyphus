@@ -16,6 +16,8 @@ resources:
   - lens.yaml
   - litellm.yaml
   - cloud-colony.yaml
+  - agent-sandbox.yaml
+  - openshell.yaml
   - malg.yaml
   - searxng-tor.yaml
   - searxng-evaluation.yaml
