@@ -173,6 +173,29 @@ dashboard-managed Cloudflare Tunnel should map `twenty.noel.fyi` to
 does not create an Ingress, Gateway, NodePort, LoadBalancer, or separate API
 hostname.
 
+## Cloudflare MCP through LiteLLM
+
+LiteLLM registers Cloudflare's API MCP server as `cloudflare`. LiteLLM holds
+the Cloudflare credential; callers use a LiteLLM key permitted to access that
+server. All authorized callers share the permissions of the Cloudflare token.
+Cloudflare's tools can make changes if that token permits them.
+
+Before reconciling this configuration, create a Cloudflare API token scoped to
+the account, resources, and permissions required for the planned tests. Add
+it as `CLOUDFLARE_MCP_TOKEN` in `stringData` in the SOPS-encrypted
+`infrastructure/litellm/litellm-runtime.sops.yaml` Secret using the SOPS editor
+workflow below. Do not put the token in Git unencrypted or in logs. The token
+is loaded into LiteLLM's environment; after updating the Secret, restart the
+LiteLLM deployment as described below. Deploy the encrypted secret and gateway
+configuration together.
+
+To test later, grant a dedicated LiteLLM key access to `cloudflare`, then use
+an MCP client with streamable HTTP at `https://ai.noel.fyi/cloudflare/mcp`
+and `x-litellm-api-key: Bearer <LiteLLM key>`. List tools and try a read-only
+operation within the token's permissions. Grant Alice access separately when
+her MCP client is configured; registration alone does not grant her access.
+This integration has not been live-tested.
+
 ## LiteLLM proxy
 
 The `litellm` Flux Kustomization waits for storage and Cilium. It installs one
