@@ -71,6 +71,13 @@ spec:
       serviceTokenSecret:
         name: lens-connection
     proxy_config:
+      mcp_servers:
+        cloudflare:
+          url: https://mcp.cloudflare.com/mcp
+          transport: http
+          # The gateway holds the scoped token; callers use their LiteLLM key.
+          auth_type: bearer_token
+          auth_value: os.environ/CLOUDFLARE_MCP_TOKEN
       agents:
         - agent_name: alpha
           agent_card_params:

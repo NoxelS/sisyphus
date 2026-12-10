@@ -2,6 +2,7 @@ apiVersion: v1
 stringData:
     SOLHEIM_API_KEY: ENC[AES256_GCM,data:wDeFs17ceeOEY9eHq2tV9NfQPRtS4+g5G+oFBwkfZoNL5UGKgjGFoWo=,iv:y4ftAjWGp5m3NvJcoAeVVvNepdkuxcDNxbnDDfiosOI=,tag:16jQK9g9fiK+X1e9s85dNA==,type:str]
     OPENROUTER_API_KEY: ENC[AES256_GCM,data:b0RdOfDseyvCvwJfZSmudHSxQK6ce9PN3vvKCpxU57JovQWqgc5RffvPiIa5/I/31a1t63iG4QcNAfJmc/PVdcq9yKxvDrDy4g==,iv:JyEO+JEbKw1+0qK7CyLed98Ov3Hmw1qGQTSfBPBlPHo=,tag:uI/7QGVpHhA1ly8Mq6phQQ==,type:str]
+    CLOUDFLARE_MCP_TOKEN: ENC[AES256_GCM,data:64wOyFe3lA5Nh/X73eBAtSlDO8prxZ94B/MjrWYhHIjMxRcDNJTfFyYQg2N4RW4ixoPGDcY=,iv:DmfDbq5xMwnaH40/AR8KSm71T7wAQyh6AjVwhfCzCcg=,tag:eN2Yv8FJ8wc0CcNUrki5yg==,type:str]
 data:
     LITELLM_SALT_KEY: ENC[AES256_GCM,data:wiwnLFYQufydmP2POWe/oXTOTEtlC/dLsrM/1vq6LcTdtHg0s29ihP1VqvDeEQ0Q/yMHbo3qMGTy8fFBj6MySpVFffMgar0DSotOxoMpVQelecw/34vrMfWtYSw=,iv:jQtNvEL8HNDmXQs3qXeAtgsVZnYbTSYH9XYpZapvO0U=,tag:0zYl9dBEK3czUGfIjl/7Xw==,type:str]
     SMTP_PASSWORD: ENC[AES256_GCM,data:xvvbMbhyAzOCzdoAxLoHcQ==,iv:dVV3pd5gSd0j7oBPAqcezEqsO0i1oGZ01xeysy1m24I=,tag:rD8neJPJeHlZ+E81h++L+Q==,type:str]
@@ -32,6 +33,6 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1z9y7aurkjwxu75dckqnt27f0kds4tecf9m9ctpptg43e9un7vp6qpf8ext
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-08T11:59:32Z"
-    mac: ENC[AES256_GCM,data:aJkMbTH7b17aOH2U+iu4z2SnwZwjdTGyE5sBrMGyaQVTIQn/ZkyYMbFKS1woh82u37Mk6Cd14vFIwbzijL2SF7nBalk5ZpRXoE4rSNyYJFTfTFvE7LZQsHWrrqxxtTJHtyscuIBSaZhWA4PwANdBmPjjKINWcH8ghTVIRsdcRgE=,iv:zHFpFmhTKdrHG9+kql/FPtmD2JKGtB82G8S+H+PeY6U=,tag:tJrfrgp71yldd1ZwubzUOg==,type:str]
+    lastmodified: "2026-12-10T13:16:56Z"
+    mac: ENC[AES256_GCM,data:4QkoC9NVJrV0WTLD9HgwCy+ObLwt0PQXClxZLqR9g9J6B8kfGfE2CePoPEH/4VgZqIEb033POn1dPq/9EVC2h3YUdm8JF7fOU4TSzIIHsc2nD6Xo8VbGUARWUOPlEmqkU6/jV2i0Jquj6rUcP4ihxnp2EsFeL5lDmbYVaOpk9yI=,iv:lEXLQDInf+DWh10VcT41/GlGk+Se3gTVyRPBg12FGaM=,tag:n6Ux08JTIctXbPKAyn3mMg==,type:str]
     version: 3.13.3
