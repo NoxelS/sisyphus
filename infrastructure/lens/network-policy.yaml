@@ -26,6 +26,14 @@ spec:
         - ports:
             - port: "4318"
               protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: openshell
+            k8s:openshell.ai/component: supervisor
+      toPorts:
+        - ports:
+            - port: "4318"
+              protocol: TCP
     - fromEntities:
         - host
       toPorts:

@@ -18,4 +18,17 @@ filesystem_policy:
     - /dev/null
 landlock:
   compatibility: hard_requirement
-network_policies: {}
+network_policies:
+  lens:
+    name: lens-otlp
+    endpoints:
+      - host: lens.lens.svc.cluster.local
+        port: 4318
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: POST
+              path: /v1/traces
+    binaries:
+      - path: /usr/local/bin/node
