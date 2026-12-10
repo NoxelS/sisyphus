@@ -43,6 +43,46 @@ python3 scripts/colonist-chat.py bob "What is 19 plus 24?"
 
 Press Ctrl-D or type `/quit` to leave interactive mode.
 
+## Lens tracing
+
+The Git-managed Lens ingress rule allows the OpenShell supervisor pods to reach
+TCP 4318. The pilot policy and per-colonist profiles restrict sandbox requests
+to `POST /v1/traces` and broker the tracing credential. Flux does not update
+sandbox policies or attach profiles: each sandbox must be recreated separately
+after the Lens policy is reconciled. Recreation causes an interruption and may
+remove sandbox-local data; preserve any needed workspace data first.
+
+From a trusted workstation connected to the Sisyphus gateway, use Cloud Colony
+commit `6af877f` or a compatible later version and OpenShell CLI 0.1.12. Set
+`LITELLM_API_KEY` to the respective colonist's scoped key and
+`LITELLM_TRACING_KEY` to the Lens ingestion service token in the operator's
+environment; do not put either in a command argument or Git. Run the following
+once for each colonist, changing `pilot_name` and the scoped LiteLLM key between
+runs. `SISYPHUS_REPO` is the absolute checkout path and `CLOUD_COLONY_REPO` is
+the Cloud Colony checkout path.
+
+```sh
+export OPENSHELL_GATEWAY=sisyphus
+export LITELLM_BASE_URL=http://litellm.litellm.svc.cluster.local:4000/v1
+export LENS_OTLP_ENDPOINT=http://lens.lens.svc.cluster.local:4318/v1/traces
+pilot_name=alice
+pnpm --dir "$CLOUD_COLONY_REPO" colonist sandbox \
+  --config "$SISYPHUS_REPO/infrastructure/openshell/pilot/$pilot_name.yaml" \
+  --policy "$SISYPHUS_REPO/infrastructure/openshell/pilot/policy.yaml" \
+  --profile "$SISYPHUS_REPO/infrastructure/openshell/pilot/profiles/$pilot_name-litellm.yaml" \
+  --profile "$SISYPHUS_REPO/infrastructure/openshell/pilot/profiles/$pilot_name-lens.yaml" \
+  --image ghcr.io/noxels/cloud-colony-colonist:sha-6af877f6f490caac45b3dba24c1136f02c001990@sha256:f8667ec318dc65d09a49f1b57200dc22d3db256563bc90aa409bc4f3d3c83534
+```
+
+Cloud Colony checks the sandbox's ownership before replacing it. The pinned
+OpenShell gateway rejects linting an already-existing profile ID; if a profile
+already exists, inspect it and use a fresh per-colonist profile ID instead of
+assuming this command is repeatable. Keep separate providers and keys for Alice
+and Bob. Once each sandbox is Ready, send it a test prompt and confirm Lens
+receives spans under `cloud-colony-alice` or `cloud-colony-bob`. Inspect export
+errors and the supervisor policy if spans do not appear. This has not been live
+verified for this change.
+
 ## Talos runtime setting
 
 On Sisyphus, OpenShell 0.1.12 requires `kernel.yama.ptrace_scope=1` for its unprivileged parent-to-child task-memory access. The initial pilot at scope 2 failed the startup probe for both workloads. The operator approved keeping scope 1 on this node. Keep the following setting when regenerating the Talos machine configuration.

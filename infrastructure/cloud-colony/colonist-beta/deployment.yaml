@@ -9,6 +9,8 @@ metadata:
     app.kubernetes.io/part-of: cloud-colony
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app.kubernetes.io/name: colonist
@@ -21,18 +23,19 @@ spec:
         app.kubernetes.io/part-of: cloud-colony
     spec:
       automountServiceAccountToken: false
-      terminationGracePeriodSeconds: 40
+      terminationGracePeriodSeconds: 620
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
         runAsGroup: 1000
+        fsGroup: 1000
         seccompProfile:
           type: RuntimeDefault
       containers:
         - name: colonist
-          # Digest for main@b05b7a6, the OpenShell and Pi tools build (linux/amd64 + linux/arm64).
+          # Digest for main@6af877f, including runtime limits and durable SQLite sessions.
           # Bump from the publish workflow summary; never pin the tag alone.
-          image: ghcr.io/noxels/cloud-colony-colonist:sha-b05b7a6b167e629e89a61cf24c0d5f9f16a6cd30@sha256:e14bd984da574a61205acd1b46b6e685ec097b816fc7a792d0aee292ce177da3
+          image: ghcr.io/noxels/cloud-colony-colonist:sha-6af877f6f490caac45b3dba24c1136f02c001990@sha256:f8667ec318dc65d09a49f1b57200dc22d3db256563bc90aa409bc4f3d3c83534
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -76,10 +79,15 @@ spec:
             timeoutSeconds: 3
             failureThreshold: 3
           volumeMounts:
+            - name: sessions
+              mountPath: /var/lib/colonist
             - name: config
               mountPath: /etc/colonist
               readOnly: true
       volumes:
+        - name: sessions
+          persistentVolumeClaim:
+            claimName: colonist-beta-sessions
         - name: config
           configMap:
             name: colonist-beta-config

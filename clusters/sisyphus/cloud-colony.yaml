@@ -7,8 +7,9 @@ spec:
   interval: 10m
   path: ./infrastructure/cloud-colony
   prune: true
-  timeout: 5m
+  timeout: 15m
   dependsOn:
+    - name: storage
     - name: litellm
     - name: cilium
   sourceRef:
@@ -19,10 +20,6 @@ spec:
     secretRef:
       name: sops-age
   healthChecks:
-    - apiVersion: apps/v1
-      kind: Deployment
-      name: hello-world
-      namespace: cloud-colony
     - apiVersion: apps/v1
       kind: Deployment
       name: colonist-alpha

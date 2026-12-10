@@ -4,6 +4,7 @@ namespace: cloud-colony
 resources:
   - runtime.sops.yaml
   - deployment.yaml
+  - sessions-pvc.yaml
   - service.yaml
   - network-policy.yaml
 # Content-hashed ConfigMap: a config edit produces a new name, which rolls the

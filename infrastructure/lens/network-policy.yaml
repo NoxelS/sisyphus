@@ -28,9 +28,8 @@ spec:
               protocol: TCP
     - fromEndpoints:
         - matchLabels:
-            k8s:io.kubernetes.pod.namespace: cloud-colony
-            k8s:app.kubernetes.io/name: hello-world
-            k8s:app.kubernetes.io/instance: hello-world
+            k8s:io.kubernetes.pod.namespace: openshell
+            k8s:openshell.ai/component: supervisor
       toPorts:
         - ports:
             - port: "4318"

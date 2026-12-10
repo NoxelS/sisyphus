@@ -7,9 +7,29 @@ model:
   provider: litellm
   id: qwen4-35b-a3b
   name: Qwen 4 35B A3B
+  contextWindow: 262144
+  maxTokens: 16384
+  reasoning: true
+  thinkingLevel: medium
+  compat:
+    maxTokensField: max_tokens
+    thinkingFormat: qwen
+    thinkingTokenBudgetField: thinking_budget
+    supportsReasoningEffort: false
+    supportsDeveloperRole: false
 server:
   port: 8080
   baseUrl: http://colonist-alpha.cloud-colony.svc.cluster.local:8080/
+sessions:
+  storage:
+    kind: sqlite
+    path: /var/lib/colonist/sessions.sqlite
+runtime:
+  stream:
+    timeoutMs: 600000
+    maxRetries: 3
+  shutdown:
+    drainTimeoutMs: 610000
 capabilities:
   peers:
     allow: [beta]
