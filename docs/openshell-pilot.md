@@ -83,7 +83,15 @@ receives spans under `cloud-colony-alice` or `cloud-colony-bob`. Inspect export
 errors and the supervisor policy if spans do not appear. This has not been live
 verified for this change.
 
-## Talos runtime setting
+## Conversation storage
+
+Alice and Bob keep conversation history in separate SQLite databases at
+`/sandbox/sessions.sqlite` on their OpenShell workspace PVCs. Stop/start
+retains the workspace. Before deleting or recreating a sandbox, stop writes
+and back up its SQLite state consistently, including any WAL state. Restore
+the database to its own sandbox before accepting new requests. The workspace
+is node-local and needs an off-node backup to survive node loss.
+
 
 On Sisyphus, OpenShell 0.1.12 requires `kernel.yama.ptrace_scope=1` for its unprivileged parent-to-child task-memory access. The initial pilot at scope 2 failed the startup probe for both workloads. The operator approved keeping scope 1 on this node. Keep the following setting when regenerating the Talos machine configuration.
 
