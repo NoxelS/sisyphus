@@ -470,3 +470,16 @@ aligned.
 Before enabling this workflow, configure GitHub branch protection for `main` to
 require pull requests and the infrastructure validation workflow, disallow
 force pushes, and restrict the Flux deploy key to its automation branch.
+
+## Cloud Colony session storage
+
+Alpha and beta each use a separate 1 GiB `local-path` PVC for SQLite session
+state. They run one replica with `Recreate` so normal rollouts stop the old
+writer before starting the replacement. `ReadWriteOnce` permits multiple pods
+on the same node, so do not start a second writer or scale either deployment.
+
+The retained volumes are node-local, not replicated or backed up. Back up the
+SQLite databases consistently, including any WAL state, to an off-node target;
+restore each colonist's data to its own claim before starting it after node
+loss or reinstallation. Removing a PVC from Flux deletes the claim; the storage
+class retains the underlying volume for manual recovery.

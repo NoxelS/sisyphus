@@ -72,23 +72,6 @@ spec:
         name: lens-connection
     proxy_config:
       agents:
-        - agent_name: hello-world
-          agent_card_params:
-            name: Hello World
-            description: Returns a model-generated hello-world greeting.
-            url: http://hello-world.cloud-colony.svc.cluster.local:8080/
-            protocolVersion: "1.0"
-            version: "1.0.0"
-            capabilities:
-              streaming: false
-            defaultInputModes: [text/plain]
-            defaultOutputModes: [text/plain]
-            skills:
-              - id: greet
-                name: Greet
-                description: Send a text message to receive a greeting.
-                tags: [greeting]
-                examples: [Hello]
         - agent_name: alpha
           agent_card_params:
             name: Alpha
@@ -284,8 +267,6 @@ spec:
         disable_error_logs: true
         user_api_key_cache_ttl: 300
       litellm_settings:
-        user_url_allowed_hosts:
-          - hello-world.cloud-colony.svc.cluster.local
         callbacks:
           - prometheus
           - smtp_email
