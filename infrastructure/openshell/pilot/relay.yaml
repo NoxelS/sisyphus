@@ -28,6 +28,10 @@ spec:
               containerPort: 8080
             - name: bob
               containerPort: 8082
+            - name: claire
+              containerPort: 8084
+            - name: david
+              containerPort: 8085
             - name: probe
               containerPort: 8083
           readinessProbe:
@@ -79,6 +83,12 @@ spec:
     - name: bob
       port: 8082
       targetPort: bob
+    - name: claire
+      port: 8084
+      targetPort: claire
+    - name: david
+      port: 8085
+      targetPort: david
     - name: probe
       port: 8083
       targetPort: probe
@@ -104,6 +114,8 @@ spec:
       ports:
         - port: 8080
         - port: 8082
+        - port: 8084
+        - port: 8085
     - from:
         - podSelector:
             matchLabels:

@@ -79,106 +79,43 @@ spec:
           auth_type: bearer_token
           auth_value: os.environ/CLOUDFLARE_MCP_TOKEN
       agents:
-        - agent_name: alpha
+        - agent_name: kevin
           agent_card_params:
-            name: Alpha
-            description: Alpha colonist. Answers text prompts locally and delegates to beta through the gateway.
+            name: Kevin
+            description: Kevin is a Cloud Colony colonist.
             url: http://colonist-alpha.cloud-colony.svc.cluster.local:8080/
             protocolVersion: "1.0"
             version: "0.0.0"
             capabilities:
-              streaming: false
-              pushNotifications: false
-              extendedAgentCard: false
-              extensions:
-                - uri: cloud-colony/a2a-delegate/v1
-                  description: Set params.metadata.delegate to an allowlisted peer name to forward the message to that colonist through the LiteLLM gateway.
-                  required: false
-            securitySchemes: {}
-            securityRequirements: []
+              streaming: true
             defaultInputModes: [text/plain]
             defaultOutputModes: [text/plain]
-            signatures: []
             skills:
-              - id: alpha
-                name: Alpha
-                description: Alpha colonist. Answers text prompts locally and delegates to beta through the gateway.
-                tags: []
-                examples: []
-                inputModes: [text/plain]
-                outputModes: [text/plain]
-                securityRequirements: []
-              - id: delegate-beta
-                name: Delegate to beta
-                description: Beta colonist. Answers text prompts locally and delegates to alpha through the gateway.
-                tags: [delegation]
-                examples: []
-                inputModes: [text/plain]
-                outputModes: [text/plain]
-                securityRequirements: []
+              - id: kevin
+                name: Kevin
+                description: Kevin is a Cloud Colony colonist.
+                tags: [colonist]
             supportedInterfaces:
               - url: http://colonist-alpha.cloud-colony.svc.cluster.local:8080/
-                protocolBinding: JSONRPC
-                protocolVersion: "1.0"
-                tenant: ""
-        - agent_name: beta
-          agent_card_params:
-            name: Beta
-            description: Beta colonist. Answers text prompts locally and delegates to alpha through the gateway.
-            url: http://colonist-beta.cloud-colony.svc.cluster.local:8080/
-            protocolVersion: "1.0"
-            version: "0.0.0"
-            capabilities:
-              streaming: false
-              pushNotifications: false
-              extendedAgentCard: false
-              extensions:
-                - uri: cloud-colony/a2a-delegate/v1
-                  description: Set params.metadata.delegate to an allowlisted peer name to forward the message to that colonist through the LiteLLM gateway.
-                  required: false
-            securitySchemes: {}
-            securityRequirements: []
-            defaultInputModes: [text/plain]
-            defaultOutputModes: [text/plain]
-            signatures: []
-            skills:
-              - id: beta
-                name: Beta
-                description: Beta colonist. Answers text prompts locally and delegates to alpha through the gateway.
-                tags: []
-                examples: []
-                inputModes: [text/plain]
-                outputModes: [text/plain]
-                securityRequirements: []
-              - id: delegate-alpha
-                name: Delegate to alpha
-                description: Alpha colonist. Answers text prompts locally and delegates to beta through the gateway.
-                tags: [delegation]
-                examples: []
-                inputModes: [text/plain]
-                outputModes: [text/plain]
-                securityRequirements: []
-            supportedInterfaces:
-              - url: http://colonist-beta.cloud-colony.svc.cluster.local:8080/
                 protocolBinding: JSONRPC
                 protocolVersion: "1.0"
                 tenant: ""
         - agent_name: alice
           agent_card_params:
             name: Alice
-            description: Alice is a Cloud Colony pilot colonist in an OpenShell sandbox.
+            description: Alice is a Cloud Colony colonist in an OpenShell sandbox.
             url: http://colonist-relay.openshell.svc.cluster.local:8080/
             protocolVersion: "1.0"
             version: "0.0.0"
             capabilities:
-              streaming: false
+              streaming: true
             defaultInputModes: [text/plain]
             defaultOutputModes: [text/plain]
             skills:
               - id: alice
                 name: Alice
-                description: Use the sandboxed colonist for text and local file tasks.
-                tags: [sandbox]
+                description: Alice is a Cloud Colony colonist in an OpenShell sandbox.
+                tags: [colonist]
             supportedInterfaces:
               - url: http://colonist-relay.openshell.svc.cluster.local:8080/
                 protocolBinding: JSONRPC
@@ -187,21 +124,63 @@ spec:
         - agent_name: bob
           agent_card_params:
             name: Bob
-            description: Bob is a Cloud Colony pilot colonist in an OpenShell sandbox.
+            description: Bob is a Cloud Colony colonist in an OpenShell sandbox.
             url: http://colonist-relay.openshell.svc.cluster.local:8082/
             protocolVersion: "1.0"
             version: "0.0.0"
             capabilities:
-              streaming: false
+              streaming: true
             defaultInputModes: [text/plain]
             defaultOutputModes: [text/plain]
             skills:
               - id: bob
                 name: Bob
-                description: Use the sandboxed colonist for text and local file tasks.
-                tags: [sandbox]
+                description: Bob is a Cloud Colony colonist in an OpenShell sandbox.
+                tags: [colonist]
             supportedInterfaces:
               - url: http://colonist-relay.openshell.svc.cluster.local:8082/
+                protocolBinding: JSONRPC
+                protocolVersion: "1.0"
+                tenant: ""
+        - agent_name: claire
+          agent_card_params:
+            name: Claire
+            description: Claire is a Cloud Colony colonist in an OpenShell sandbox.
+            url: http://colonist-relay.openshell.svc.cluster.local:8084/
+            protocolVersion: "1.0"
+            version: "0.0.0"
+            capabilities:
+              streaming: true
+            defaultInputModes: [text/plain]
+            defaultOutputModes: [text/plain]
+            skills:
+              - id: claire
+                name: Claire
+                description: Claire is a Cloud Colony colonist in an OpenShell sandbox.
+                tags: [colonist]
+            supportedInterfaces:
+              - url: http://colonist-relay.openshell.svc.cluster.local:8084/
+                protocolBinding: JSONRPC
+                protocolVersion: "1.0"
+                tenant: ""
+        - agent_name: david
+          agent_card_params:
+            name: David
+            description: David is a Cloud Colony colonist in an OpenShell sandbox.
+            url: http://colonist-relay.openshell.svc.cluster.local:8085/
+            protocolVersion: "1.0"
+            version: "0.0.0"
+            capabilities:
+              streaming: true
+            defaultInputModes: [text/plain]
+            defaultOutputModes: [text/plain]
+            skills:
+              - id: david
+                name: David
+                description: David is a Cloud Colony colonist in an OpenShell sandbox.
+                tags: [colonist]
+            supportedInterfaces:
+              - url: http://colonist-relay.openshell.svc.cluster.local:8085/
                 protocolBinding: JSONRPC
                 protocolVersion: "1.0"
                 tenant: ""

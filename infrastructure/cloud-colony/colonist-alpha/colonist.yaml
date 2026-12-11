@@ -1,8 +1,8 @@
 apiVersion: cloud-colony/v1
 kind: Colonist
 metadata:
-  id: alpha
-  description: Alpha colonist. Answers text prompts locally and delegates to beta through the gateway.
+  id: kevin
+  description: Kevin is a Cloud Colony colonist that can consult the sandboxed agents.
 model:
   provider: litellm
   id: qwen4-35b-a3b
@@ -32,4 +32,4 @@ runtime:
     drainTimeoutMs: 610000
 capabilities:
   peers:
-    allow: [beta]
+    allow: [alice, bob, claire, david]

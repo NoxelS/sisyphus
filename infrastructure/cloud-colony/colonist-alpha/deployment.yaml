@@ -33,9 +33,9 @@ spec:
           type: RuntimeDefault
       containers:
         - name: colonist
-          # Digest for main@6af877f, including runtime limits and durable SQLite sessions.
-          # Bump from the publish workflow summary; never pin the tag alone.
-          image: ghcr.io/noxels/cloud-colony-colonist:sha-6af877f6f490caac45b3dba24c1136f02c001990@sha256:f8667ec318dc65d09a49f1b57200dc22d3db256563bc90aa409bc4f3d3c83534
+          # Temporary AMD64 image; SBOM attestation publication failed after CI scan.
+          # Replace with the fully published multi-platform digest when available.
+          image: ghcr.io/noxels/cloud-colony-colonist:sha-f1879972065fef759db82e82e4888d154af85152-48788262827-2-amd64@sha256:8e2d15cb2b4a1a9acb8d362f0330c9f8215a034fcf9df6f7833a2e21e75aff29
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

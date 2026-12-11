@@ -3,4 +3,4 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - colonist-alpha
-  - colonist-beta
+  - colonist-beta/sessions-pvc.yaml

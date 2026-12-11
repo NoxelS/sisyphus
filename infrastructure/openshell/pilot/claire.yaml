@@ -1,0 +1,20 @@
+apiVersion: cloud-colony/v1
+kind: Colonist
+metadata:
+  id: claire
+  description: Claire is a Cloud Colony pilot colonist in an OpenShell sandbox.
+model:
+  provider: litellm
+  id: qwen4-35b-a3b
+  name: Qwen 4 35B A3B
+server:
+  port: 8080
+sessions:
+  storage:
+    kind: sqlite
+    path: /sandbox/sessions.sqlite
+capabilities:
+  peers:
+    allow: [alice, bob, david]
+  tools:
+    allow: [read, write, edit, bash]

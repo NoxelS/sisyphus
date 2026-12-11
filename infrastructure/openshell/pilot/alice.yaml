@@ -9,8 +9,12 @@ model:
   name: Qwen 4 35B A3B
 server:
   port: 8080
+sessions:
+  storage:
+    kind: sqlite
+    path: /sandbox/sessions.sqlite
 capabilities:
   peers:
-    allow: [bob]
+    allow: [bob, claire, david]
   tools:
     allow: [read, write, edit, bash]
