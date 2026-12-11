@@ -7,5 +7,5 @@ spec:
   interval: 1h
   url: oci://ghcr.io/berriai/charts/lens
   ref:
-    tag: 0.12.0
-    digest: sha256:ccd1af2de284f5c00c70eae864f8f3e66495245bfffb073aea399cace4013610
+    tag: 0.15.0
+    digest: sha256:85504b8d39d7d2641037f7da9e4917a92ee4d826017f5f6e1798e7693edb42cd
