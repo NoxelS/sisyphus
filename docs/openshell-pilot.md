@@ -108,6 +108,17 @@ relay, Lens traces, workspace isolation and conversation recall after restart.
 The peer tool blocks immediate callbacks but longer cycles remain possible.
 Old `metadata.delegate` callers must switch to normal A2A messages.
 
+## LiteLLM model metadata access
+
+The LiteLLM profiles allow `GET /model/info` so Cloud Colony can resolve its
+configured automatic model limits and reasoning support. OpenShell providers
+and their profiles are managed independently of Flux: after this change is
+merged, update the active profile attached to each sandbox and verify that the
+supervisor has applied it. Some existing providers use legacy profile IDs
+`colony-litellm` and `colony-litellm-bob`; preserve their other rules and
+credentials when updating them. Restart the colonist after the profile is
+applied and verify model metadata access and startup logs.
+
 ## Talos runtime setting
 
 On Sisyphus, OpenShell 0.1.12 requires `kernel.yama.ptrace_scope=1` for its unprivileged parent-to-child task-memory access. The initial pilot at scope 2 failed the startup probe for both workloads. The operator approved keeping scope 1 on this node. Keep the following setting when regenerating the Talos machine configuration.
