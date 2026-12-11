@@ -496,7 +496,7 @@ force pushes, and restrict the Flux deploy key to its automation branch.
 
 ## Cloud Colony session storage
 
-Alpha and beta each use a separate 1 GiB `local-path` PVC for SQLite session
+Kevin (the existing Alpha workload) and the retired Beta each have a separate 1 GiB `local-path` PVC for SQLite session
 state. They run one replica with `Recreate` so normal rollouts stop the old
 writer before starting the replacement. `ReadWriteOnce` permits multiple pods
 on the same node, so do not start a second writer or scale either deployment.
@@ -506,3 +506,9 @@ SQLite databases consistently, including any WAL state, to an off-node target;
 restore each colonist's data to its own claim before starting it after node
 loss or reinstallation. Removing a PVC from Flux deletes the claim; the storage
 class retains the underlying volume for manual recovery.
+
+The `colonist-alpha` Deployment and PVC retain their internal names to preserve
+Kevin’s existing SQLite volume and single-writer rollout. The Beta PVC remains
+managed for recovery after its Deployment is removed; do not delete it without
+a verified backup. Confirm that Alpha conversations are accessible after the
+identity change before relying on them.

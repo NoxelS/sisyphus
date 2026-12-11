@@ -46,7 +46,7 @@ def send_message(url, key, prompt, context_id):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("colonist", choices=("alice", "bob"))
+    parser.add_argument("colonist", choices=("alice", "bob", "claire", "david", "kevin"))
     parser.add_argument("message", nargs="?", help="send one message and exit")
     parser.add_argument("--base-url", default="https://ai.noel.fyi", help="LiteLLM gateway URL")
     args = parser.parse_args()

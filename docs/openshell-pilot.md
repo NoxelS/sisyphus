@@ -1,6 +1,6 @@
 # OpenShell pilot on Sisyphus
 
-Flux owns the OpenShell 0.1.12 gateway, Agent Sandbox controller and private A2A relay. The gateway uses a single SQLite PVC on `local-path`. The colonist configs and policy for Alice and Bob live in [the pilot directory](../infrastructure/openshell/pilot/). OpenShell provisions the sandboxes separately from Flux.
+Flux owns the OpenShell 0.1.12 gateway, Agent Sandbox controller and private A2A relay. The gateway uses a single SQLite PVC on `local-path`. The colonist configs and policy for Alice, Bob, Claire and David live in [the pilot directory](../infrastructure/openshell/pilot/). OpenShell provisions the sandboxes separately from Flux.
 
 ## Connect from a workstation
 
@@ -53,7 +53,7 @@ after the Lens policy is reconciled. Recreation causes an interruption and may
 remove sandbox-local data; preserve any needed workspace data first.
 
 From a trusted workstation connected to the Sisyphus gateway, use Cloud Colony
-commit `6af877f` or a compatible later version and OpenShell CLI 0.1.12. Set
+commit `f187997` or a compatible later version and OpenShell CLI 0.1.12. Set
 `LITELLM_API_KEY` to the respective colonist's scoped key and
 `LITELLM_TRACING_KEY` to the Lens ingestion service token in the operator's
 environment; do not put either in a command argument or Git. Run the following
@@ -71,17 +71,42 @@ pnpm --dir "$CLOUD_COLONY_REPO" colonist sandbox \
   --policy "$SISYPHUS_REPO/infrastructure/openshell/pilot/policy.yaml" \
   --profile "$SISYPHUS_REPO/infrastructure/openshell/pilot/profiles/$pilot_name-litellm.yaml" \
   --profile "$SISYPHUS_REPO/infrastructure/openshell/pilot/profiles/$pilot_name-lens.yaml" \
-  --image ghcr.io/noxels/cloud-colony-colonist:sha-6af877f6f490caac45b3dba24c1136f02c001990@sha256:f8667ec318dc65d09a49f1b57200dc22d3db256563bc90aa409bc4f3d3c83534
+  --image ghcr.io/noxels/cloud-colony-colonist:sha-f1879972065fef759db82e82e4888d154af85152-48788262827-2-amd64@sha256:8e2d15cb2b4a1a9acb8d362f0330c9f8215a034fcf9df6f7833a2e21e75aff29
 ```
 
 Cloud Colony checks the sandbox's ownership before replacing it. The pinned
 OpenShell gateway rejects linting an already-existing profile ID; if a profile
 already exists, inspect it and use a fresh per-colonist profile ID instead of
-assuming this command is repeatable. Keep separate providers and keys for Alice
-and Bob. Once each sandbox is Ready, send it a test prompt and confirm Lens
-receives spans under `cloud-colony-alice` or `cloud-colony-bob`. Inspect export
+assuming this command is repeatable. Keep separate providers and keys for each
+colonist. Once each sandbox is Ready, send it a test prompt and confirm Lens
+receives spans under `cloud-colony-<name>`. Inspect export
 errors and the supervisor policy if spans do not appear. This has not been live
 verified for this change.
+
+## Rollout and recovery
+
+The image above is the temporary AMD64 build: its CI build, smoke test and scan
+passed, but SBOM attestation failed during a Rekor outage. Replace it with a
+fully published image digest when available. The gateway chart remains pinned
+to 0.1.12; use the matching CLI and recheck compatibility before upgrading it.
+
+After the Git changes are merged, wait for Flux to reconcile LiteLLM, the relay
+and the colony. Before replacing Alice or Bob, stop new traffic, wait for active
+turns, and back up each sandbox workspace including its SQLite database to a
+separate secure location. Deleting a sandbox may delete its workspace PVC.
+Recreate the sandboxes one at a time, restore their files and verify ownership
+and session recall before accepting traffic. Create Claire and David with their
+own providers, scoped keys, profiles and workspace. Never reuse another agent's
+credential. Confirm available node resources and storage before adding them.
+
+Grant each sandbox key LiteLLM registry access and A2A access to the other three
+sandbox agents. Grant Kevin's key access to all four. Confirm `GET /v1/agents`
+and actual calls using each key without logging the keys. Discovery occurs only
+at startup: after registrations and grants are ready, restart each colonist and
+check its peer list. Validate a model-initiated peer call, streaming through the
+relay, Lens traces, workspace isolation and conversation recall after restart.
+The peer tool blocks immediate callbacks but longer cycles remain possible.
+Old `metadata.delegate` callers must switch to normal A2A messages.
 
 ## Talos runtime setting
 
