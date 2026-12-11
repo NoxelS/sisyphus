@@ -86,6 +86,10 @@ spec:
               protocol: TCP
             - port: "8082"
               protocol: TCP
+            - port: "8084"
+              protocol: TCP
+            - port: "8085"
+              protocol: TCP
     - toEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: kube-system

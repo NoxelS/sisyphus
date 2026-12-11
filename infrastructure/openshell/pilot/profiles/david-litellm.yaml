@@ -28,6 +28,9 @@ endpoints:
           path: /v1/**
       - allow:
           method: GET
+          path: /model/info
+      - allow:
+          method: GET
           path: /prompts/**
       - allow:
           method: POST
