@@ -238,6 +238,28 @@ spec:
             # the background health loop (and of on-demand GET /health via
             # health_check_skip_disabled_background_models below).
             disable_background_health_check: true
+        # December coding-agent refresh, kept alongside 1017 so existing
+        # clients keep their pinned model name while new ones opt in to the
+        # faster, parallel-tool-calling release.
+        - model_name: openrouter/deepseek/deepseek-v4.1-flash-1214
+          litellm_params:
+            model: openrouter/deepseek/deepseek-v4.1-flash-1214
+            api_key: os.environ/OPENROUTER_API_KEY
+            max_parallel_requests: 5
+            # No input/output cost keys, for the same reason as the 1017
+            # entry: OpenRouter returns the billed per-request cost.
+          model_info:
+            mode: chat
+            # Limits from the OpenRouter models API (2026-12-16):
+            # 1048576 context and 393216 max completion tokens. Reserve the
+            # full completion allowance out of the context window so a client
+            # cannot request more output than the window can hold:
+            # 1048576 - 393216 = 655360.
+            max_input_tokens: 655360
+            max_output_tokens: 393216
+            # Health checks would bill real completions and pollute spend
+            # logs; see the 1017 entry above.
+            disable_background_health_check: true
       general_settings:
         tracing:
           store:

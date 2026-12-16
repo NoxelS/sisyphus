@@ -201,8 +201,12 @@ This integration has not been live-tested.
 The `litellm` Flux Kustomization waits for storage and Cilium. It installs one
 LiteLLM proxy worker, a standalone PostgreSQL database, standalone Redis, the
 Solheim-backed `qwen4-35b-a3b` chat model, and the OpenRouter-backed
-`deepseek/deepseek-v4.1-flash-1017` model. The Qwen model routes
-OpenAI-compatible chat requests to Solheim over HTTPS and reads
+`deepseek/deepseek-v4.1-flash-1017` and `deepseek/deepseek-v4.1-flash-1214`
+models. The 1214 entry is the December coding-agent refresh with parallel tool
+calling; LiteLLM advertises its 1,048,576-token context with up to 393,216
+completion tokens reserved, so clients opt in by requesting that model name.
+The 1017 entry remains available so existing clients keep working. The Qwen
+model routes OpenAI-compatible chat requests to Solheim over HTTPS and reads
 `SOLHEIM_API_KEY` from the `litellm-runtime` Secret. Its LiteLLM metadata
 advertises a 262,144-token context window and permits up to twelve concurrent
 upstream requests. Solheim upgraded the previous `qwen3.8-27b` model to
@@ -218,7 +222,7 @@ PostgreSQL and includes prompt and response content in new spend-log records so
 requests can be traced in the administrator UI. Treat these records and
 database backups as sensitive data.
 
-The OpenRouter model reads `OPENROUTER_API_KEY` from the same Secret and bills
+The OpenRouter models read `OPENROUTER_API_KEY` from the same Secret and bill
 the per-request cost OpenRouter returns.
 
 PostgreSQL persists LiteLLM users, keys, budgets, and spend records on a 5 GiB
