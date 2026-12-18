@@ -36,7 +36,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: lightpanda
-          image: lightpanda/browser:1.0.9@sha256:fcb78f955450b80cf8cdf4fbf8687bfebd8fcc4ace6b887805b1fdd0502e1b3d
+          image: lightpanda/browser:1.0.10@sha256:a7b937a96cbfd0ded1cdd4cb8e93f69a244ce210c92113da96b8cdba3ed61e0b
           imagePullPolicy: IfNotPresent
           command:
             - /bin/lightpanda
