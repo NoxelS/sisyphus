@@ -7,5 +7,5 @@ spec:
   interval: 1h
   url: oci://quay.io/cilium/charts/cilium
   ref:
-    tag: 1.20.3
-    digest: sha256:e84f73cc9edcb0d00306ecee57a56f20bb32dddad77c8cef3af62d844ec8adea
+    tag: 1.20.6
+    digest: sha256:f80f4a768cbf51123d989f9efcb3185143b8e372d5913a4c8ac70c090b414708
