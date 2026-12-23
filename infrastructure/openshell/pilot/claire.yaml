@@ -7,6 +7,14 @@ model:
   provider: litellm
   id: qwen4-35b-a3b
   name: Qwen 4 35B A3B
+  reasoning: true
+  thinkingLevel: medium
+  compat:
+    maxTokensField: max_tokens
+    thinkingFormat: qwen
+    thinkingTokenBudgetField: thinking_budget
+    supportsReasoningEffort: false
+    supportsDeveloperRole: false
 server:
   port: 8080
 sessions:
