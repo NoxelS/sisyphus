@@ -39,11 +39,23 @@ def validate_documents(
 
     chart_tag = chart["spec"]["ref"]["tag"]
     image_tag = release["spec"]["values"]["image"]["tag"]
-    image_version = re.fullmatch(r"v(\d+\.\d+\.\d+)@sha256:[0-9a-f]{64}", image_tag)
-    if image_version is None or chart_tag != image_version.group(1):
+    chart_version = re.fullmatch(r"(\d+)\.(\d+)\.(\d+)", str(chart_tag))
+    if chart_version is None:
+        raise ValueError(f"LiteLLM chart {chart_tag!r} must pin a release version")
+    image_version = re.fullmatch(
+        r"v?(\d+)\.(\d+)\.(\d+)@sha256:[0-9a-f]{64}", image_tag
+    )
+    if image_version is None:
         raise ValueError(
-            f"LiteLLM chart {chart_tag} and pinned image {image_tag} must use "
-            "the same release version"
+            f"LiteLLM image {image_tag!r} must pin a release version and "
+            "SHA-256 digest"
+        )
+    chart_release = tuple(int(part) for part in chart_version.groups())
+    image_release = tuple(int(part) for part in image_version.groups())
+    if image_release < chart_release:
+        raise ValueError(
+            f"LiteLLM chart {chart_tag} is newer than pinned image "
+            f"{image_tag}; upgrade the application image first"
         )
 
     values = release["spec"]["values"]
