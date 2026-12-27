@@ -7,12 +7,12 @@ all changes.
 ## Current cluster
 
 - Topology: one node only; this is not an HA cluster yet.
-- Operating system: Talos Linux 1.13.9.
-- Kubernetes: 1.36.2.
+- Operating system: Talos Linux.
+- Kubernetes.
 - Node role: schedulable single control-plane node.
-- CNI: Cilium 1.20.1.
+- CNI: Cilium.
 - kube-proxy: enabled during the initial bootstrap.
-- Storage: Rancher local-path provisioner v0.0.36 is deployed. Persistent data
+- Storage: Rancher local-path provisioner is deployed. Persistent data
   is stored on `/var/mnt/local-path` on the single node; Longhorn is not
   deployed.
 - Ingress: Cloudflare Tunnel is configured in the Cloudflare dashboard and
