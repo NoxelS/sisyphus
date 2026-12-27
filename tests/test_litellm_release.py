@@ -15,15 +15,72 @@ class LiteLLMReleaseTest(unittest.TestCase):
             check_litellm_release.KUSTOMIZATION.read_text()
         )
 
-    def validate(self, release: dict, kustomization: dict | None = None) -> None:
+    def validate(
+        self,
+        release: dict,
+        kustomization: dict | None = None,
+        chart: dict | None = None,
+    ) -> None:
         check_litellm_release.validate_documents(
-            self.chart,
+            chart or self.chart,
             release,
             kustomization or self.kustomization,
         )
 
     def test_repository_release_is_safe(self) -> None:
         self.validate(self.release)
+
+    def test_accepts_matching_release_versions(self) -> None:
+        chart = copy.deepcopy(self.chart)
+        chart["spec"]["ref"]["tag"] = "1.115.1"
+        release = copy.deepcopy(self.release)
+        release["spec"]["values"]["image"]["tag"] = (
+            "v1.115.1@sha256:" + "a" * 64
+        )
+
+        self.validate(release, chart=chart)
+
+    def test_accepts_newer_application_image_than_chart(self) -> None:
+        chart = copy.deepcopy(self.chart)
+        chart["spec"]["ref"]["tag"] = "1.110.4"
+        release = copy.deepcopy(self.release)
+        release["spec"]["values"]["image"]["tag"] = (
+            "v1.115.1@sha256:" + "a" * 64
+        )
+
+        self.validate(release, chart=chart)
+
+    def test_accepts_renovate_image_tag_without_v_prefix(self) -> None:
+        release = copy.deepcopy(self.release)
+        image = release["spec"]["values"]["image"]
+        image["tag"] = image["tag"].removeprefix("v")
+
+        self.validate(release)
+
+    def test_rejects_image_without_digest(self) -> None:
+        release = copy.deepcopy(self.release)
+        release["spec"]["values"]["image"]["tag"] = "v1.115.1"
+
+        with self.assertRaisesRegex(ValueError, "must pin a release version and"):
+            self.validate(release)
+
+    def test_rejects_chart_newer_than_application_image(self) -> None:
+        chart = copy.deepcopy(self.chart)
+        chart["spec"]["ref"]["tag"] = "1.116.0"
+        release = copy.deepcopy(self.release)
+        release["spec"]["values"]["image"]["tag"] = (
+            "v1.115.1@sha256:" + "a" * 64
+        )
+
+        with self.assertRaisesRegex(ValueError, "newer than pinned image"):
+            self.validate(release, chart=chart)
+
+    def test_rejects_unversioned_chart_tag(self) -> None:
+        chart = copy.deepcopy(self.chart)
+        chart["spec"]["ref"]["tag"] = "latest"
+
+        with self.assertRaisesRegex(ValueError, "chart.*must pin a release version"):
+            self.validate(self.release, chart=chart)
 
     def test_rejects_upgrade_without_migration_headroom(self) -> None:
         release = copy.deepcopy(self.release)

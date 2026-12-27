@@ -483,10 +483,12 @@ removing the installation or secret stops unattended PR management.
 Renovate auto-merges minor, patch, pin, and digest updates for stateless
 application images (cloudflared, SearXNG, and Lightpanda) and the Kite
 chart. It groups LiteLLM chart and application image updates into one PR; the
-validation workflow rejects mismatched release versions. Renovate's short-lived
-branches may squash-merge after `static-checks`. Major upgrades, Talos,
-Kubernetes, Cilium, Tailscale, observability charts, storage, and database
-changes remain for review. No automation pushes directly to `main`.
+validation workflow requires a digest-pinned application image at least as new
+as the chart, since LiteLLM application releases can be newer than the latest
+chart. Renovate's short-lived branches may squash-merge after `static-checks`.
+Major upgrades, Talos, Kubernetes, Cilium, Tailscale, observability charts,
+storage, and database changes remain for review. No automation pushes directly
+to `main`.
 
 The three existing Flux branches were aligned to `main` on 2026-10-01 after
 verifying their generated image manifests had no unmerged changes. If an older
