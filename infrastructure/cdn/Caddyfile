@@ -1,0 +1,19 @@
+{
+	admin off
+	persist_config off
+}
+
+http://:8080 {
+	@agents {
+		method GET HEAD
+		path /agents.md
+	}
+	handle @agents {
+		rewrite * /NoxelS/agents.md/refs/heads/main/AGENTS.md
+		reverse_proxy https://raw.githubusercontent.com
+	}
+
+	handle {
+		respond 404
+	}
+}

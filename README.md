@@ -65,6 +65,15 @@ Normal Kubernetes resources belong in Git. Manual installation is reserved for
 the documented Talos, Cilium, and Flux bootstrap boundary.
 
 
+## Static files
+
+Caddy serves `/agents.md` from GitHub within the cluster. Add a route to
+[`infrastructure/cdn/Caddyfile`](infrastructure/cdn/Caddyfile) for each new
+public file. Kustomize rolls out the pod when the Caddyfile changes.
+
+For future tunnel setup, the origin for `cdn.noel.fyi` is
+`http://cdn.cdn.svc.cluster.local:8080`.
+
 ## 📚 Documentation
 
 - [Bootstrap, recovery, and operations](docs/cluster-bootstrap.md)
