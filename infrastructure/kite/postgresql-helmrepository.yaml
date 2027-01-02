@@ -7,5 +7,5 @@ spec:
   interval: 1h
   url: oci://registry-1.docker.io/bitnamicharts/postgresql
   ref:
-    tag: 18.12.34
-    digest: sha256:a33b9f5e63eb6c0ab99f7781846d80af293e3ad34d31455389978875489531d4
+    tag: 19.0.0
+    digest: sha256:42aa22aa748c799e3b555e9675830eb1cc0748d5c71db00adee77d7ad2413866
