@@ -219,35 +219,15 @@ spec:
             # This is a migration path, not a primary model, so it does not
             # need background health checks that would fail once retired.
             disable_background_health_check: true
-        - model_name: openrouter/deepseek/deepseek-v4.1-flash-1017
-          litellm_params:
-            model: openrouter/deepseek/deepseek-v4.1-flash-1017
-            api_key: os.environ/OPENROUTER_API_KEY
-            max_parallel_requests: 5
-            # No input/output cost keys: LiteLLM requests usage.include from
-            # OpenRouter and bills the actual per-request cost it returns,
-            # so provider pricing changes never need a config update here.
-          model_info:
-            mode: chat
-            # Context and completion limits from the OpenRouter models API
-            # (2026-12-08): 1048576 context, 384000 max completion tokens.
-            max_input_tokens: 664576
-            max_output_tokens: 384000
-            # Health checks send real test completions, which would bill on
-            # OpenRouter and pollute spend logs. Opt this deployment out of
-            # the background health loop (and of on-demand GET /health via
-            # health_check_skip_disabled_background_models below).
-            disable_background_health_check: true
-        # December coding-agent refresh, kept alongside 1017 so existing
-        # clients keep their pinned model name while new ones opt in to the
-        # faster, parallel-tool-calling release.
+        # December coding-agent refresh with parallel tool calling.
         - model_name: openrouter/deepseek/deepseek-v4.1-flash-1214
           litellm_params:
             model: openrouter/deepseek/deepseek-v4.1-flash-1214
             api_key: os.environ/OPENROUTER_API_KEY
             max_parallel_requests: 5
-            # No input/output cost keys, for the same reason as the 1017
-            # entry: OpenRouter returns the billed per-request cost.
+            # No input/output cost keys: LiteLLM requests usage.include from
+            # OpenRouter and bills the actual per-request cost it returns,
+            # so provider pricing changes never need a config update here.
           model_info:
             mode: chat
             # Limits from the OpenRouter models API (2026-12-16):
@@ -257,8 +237,10 @@ spec:
             # 1048576 - 393216 = 655360.
             max_input_tokens: 655360
             max_output_tokens: 393216
-            # Health checks would bill real completions and pollute spend
-            # logs; see the 1017 entry above.
+            # Health checks send real test completions, which would bill on
+            # OpenRouter and pollute spend logs. Opt this deployment out of
+            # the background health loop (and of on-demand GET /health via
+            # health_check_skip_disabled_background_models below).
             disable_background_health_check: true
       general_settings:
         tracing:

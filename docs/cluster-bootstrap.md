@@ -201,11 +201,9 @@ This integration has not been live-tested.
 The `litellm` Flux Kustomization waits for storage and Cilium. It installs one
 LiteLLM proxy worker, a standalone PostgreSQL database, standalone Redis, the
 Solheim-backed `qwen4-35b-a3b` chat model, and the OpenRouter-backed
-`deepseek/deepseek-v4.1-flash-1017` and `deepseek/deepseek-v4.1-flash-1214`
-models. The 1214 entry is the December coding-agent refresh with parallel tool
-calling; LiteLLM advertises its 1,048,576-token context with up to 393,216
-completion tokens reserved, so clients opt in by requesting that model name.
-The 1017 entry remains available so existing clients keep working. The Qwen
+`deepseek/deepseek-v4.1-flash-1214` model. The 1214 entry is the December
+coding-agent refresh with parallel tool calling; LiteLLM advertises its
+1,048,576-token context with up to 393,216 completion tokens reserved. The Qwen
 model routes OpenAI-compatible chat requests to Solheim over HTTPS and reads
 `SOLHEIM_API_KEY` from the `litellm-runtime` Secret. Its LiteLLM metadata
 advertises a 262,144-token context window and permits up to twelve concurrent
