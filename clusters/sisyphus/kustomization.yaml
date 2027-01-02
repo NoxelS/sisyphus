@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - flux-system
   - cloudflare-tunnel.yaml
+  - cdn.yaml
   - storage.yaml
   - cilium.yaml
   - metrics-server.yaml
